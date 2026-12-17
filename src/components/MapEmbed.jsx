@@ -25,37 +25,42 @@ function queryFrom(src) {
   }
 }
 
+// Estilo Rollito: papel rosa de fanzine, calles en tinta, pin rojo con contorno,
+// caja con borde grueso y sombra dura, botones rojo y sticker amarillo.
 const calles = encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'>
-    <rect width='240' height='240' fill='#efece5'/>
-    <g fill='#e2ded4'><rect x='14' y='14' width='70' height='52' rx='4'/><rect x='104' y='14' width='54' height='52' rx='4'/><rect x='178' y='14' width='48' height='88' rx='4'/><rect x='14' y='86' width='70' height='60' rx='4'/><rect x='104' y='86' width='54' height='34' rx='4'/><rect x='14' y='166' width='42' height='60' rx='4'/><rect x='76' y='166' width='82' height='60' rx='4'/><rect x='178' y='122' width='48' height='104' rx='4'/></g>
-    <rect x='104' y='138' width='54' height='10' fill='#cfe3c4'/>
-    <path d='M-10 158 L250 120' stroke='#fff' stroke-width='12'/>
-    <path d='M-10 158 L250 120' stroke='#f6d77a' stroke-width='4'/>
+  `<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'>
+    <rect width='220' height='220' fill='#f9c9dc'/>
+    <g fill='#18131a' opacity='.09'><circle cx='6' cy='6' r='2'/><circle cx='20' cy='20' r='2'/><circle cx='34' cy='6' r='2'/><circle cx='48' cy='20' r='2'/></g>
+    <g fill='#fce3ec' stroke='#18131a' stroke-opacity='.18' stroke-width='2'><rect x='12' y='12' width='64' height='48'/><rect x='96' y='12' width='50' height='48'/><rect x='166' y='12' width='42' height='80'/><rect x='12' y='80' width='64' height='54'/><rect x='96' y='80' width='50' height='30'/><rect x='12' y='154' width='38' height='54'/><rect x='70' y='154' width='76' height='54'/><rect x='166' y='112' width='42' height='96'/></g>
+    <path d='M-10 146 L230 112' stroke='#18131a' stroke-width='14'/>
+    <path d='M-10 146 L230 112' stroke='#ffd400' stroke-width='3' stroke-dasharray='10 8'/>
   </svg>`
 )
 
 function Pin() {
   return (
-    <svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true" style={{ filter: 'drop-shadow(0 6px 6px rgba(0,0,0,.25))' }}>
-      <path d="M22 2C11 2 3 10 3 21c0 14 19 33 19 33s19-19 19-33C41 10 33 2 22 2z" fill="#e0342e" stroke="#fff" strokeWidth="3" />
-      <circle cx="22" cy="21" r="7" fill="#fff" />
+    <svg width="48" height="60" viewBox="0 0 48 60" aria-hidden="true">
+      <path d="M26 6C15 6 7 14 7 25c0 14 19 33 19 33s19-19 19-33C45 14 37 6 26 6z" fill="#18131a" />
+      <path d="M22 2C11 2 3 10 3 21c0 14 19 33 19 33s19-19 19-33C41 10 33 2 22 2z" fill="#e3262e" stroke="#18131a" strokeWidth="3" />
+      <circle cx="22" cy="21" r="7" fill="#ffd400" stroke="#18131a" strokeWidth="2.5" />
     </svg>
   )
 }
 
 const btn = {
-  flex: 1,
-  minHeight: 46,
+  minHeight: 48,
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  borderRadius: 999,
-  font: 'inherit',
-  fontWeight: 700,
-  fontSize: 15,
+  border: '3px solid #18131a',
+  boxShadow: '3px 3px 0 #18131a',
+  fontFamily: 'var(--f-display)',
+  fontSize: 17,
+  letterSpacing: '0.04em',
+  textTransform: 'uppercase',
   textDecoration: 'none',
   padding: '0 14px',
+  color: '#18131a',
 }
 
 function LocationCard({ q, title, className, style }) {
@@ -69,25 +74,30 @@ function LocationCard({ q, title, className, style }) {
       style={{
         ...style,
         position: 'relative',
+        width: '100%',
+        height: '100%',
+        minHeight: 300,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
         overflow: 'hidden',
-        background: `#efece5 url("data:image/svg+xml,${calles}") center / 240px 240px repeat`,
-        color: '#1b1b1b',
-        filter: 'none',
+        background: `#f9c9dc url("data:image/svg+xml,${calles}") center / 220px 220px repeat`,
+        color: '#18131a',
       }}
     >
-      <div style={{ position: 'absolute', left: '50%', top: '38%', transform: 'translate(-50%, -100%)' }}>
+      <div style={{ position: 'absolute', left: '50%', top: '36%', transform: 'translate(-50%, -100%) rotate(-6deg)' }}>
         <Pin />
       </div>
-      <div style={{ position: 'relative', margin: 12, padding: 14, background: '#fff', borderRadius: 14, boxShadow: '0 8px 24px rgba(0,0,0,.14)' }}>
-        <p style={{ margin: '0 0 10px', fontSize: 15, lineHeight: 1.35, fontWeight: 600, color: '#1b1b1b' }}>{q}</p>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <a href={gmaps} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: '#1b1b1b', color: '#fff' }}>
-            Abrir en Google Maps
+      <div style={{ position: 'absolute', left: 12, top: 12, background: '#ffd400', border: '2px solid #18131a', padding: '2px 10px', fontFamily: 'var(--f-marker)', fontSize: 15, transform: 'rotate(-3deg)' }}>
+        aquí andamos
+      </div>
+      <div style={{ position: 'relative', margin: 12, padding: 14, background: '#fffaf6', border: '3px solid #18131a', boxShadow: '5px 5px 0 #18131a' }}>
+        <p style={{ margin: '0 0 12px', fontFamily: 'var(--f-body)', fontSize: 15, lineHeight: 1.35, fontWeight: 700 }}>{q}</p>
+        <div style={{ display: 'flex', gap: 10 }}>
+          <a href={gmaps} target="_blank" rel="noopener noreferrer" style={{ ...btn, flex: 1, background: '#e3262e', color: '#fffaf6' }}>
+            Abrir en Maps
           </a>
-          <a href={waze} target="_blank" rel="noopener noreferrer" style={{ ...btn, flex: '0 0 auto', background: '#fff', color: '#1b1b1b', border: '2px solid #1b1b1b' }}>
+          <a href={waze} target="_blank" rel="noopener noreferrer" style={{ ...btn, background: '#ffd400' }}>
             Waze
           </a>
         </div>
