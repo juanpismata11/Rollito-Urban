@@ -8,7 +8,7 @@ export default function MobileBar() {
   const { pathname } = useLocation()
   const { count, total } = useOrder()
   if (pathname === '/pide') return null
-  if (count === 0 && pathname === '/carta') return null
+  if (count === 0) return null // sin botón "Ver la carta": la barra solo aparece cuando hay algo en la bolsa
   return (
     <div className={`${styles.bar} ${count === 0 ? styles.single : ''}`}>
       {count === 0 ? (

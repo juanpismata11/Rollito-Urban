@@ -4,12 +4,14 @@ import TornEdge from './TornEdge.jsx'
 import { CameraIcon, ChatIcon, PinIcon } from './Icons.jsx'
 import { info } from '../data/info.js'
 import styles from './Footer.module.css'
+import { useOrder } from '../hooks/OrderContext.jsx'
 
 export default function Footer() {
+  const { count } = useOrder()
   return (
     <footer className={styles.footer}>
       <TornEdge color="var(--night)" seed={31} />
-      <div className={styles.body}>
+      <div className={`${styles.body} ${count > 0 ? styles.withBar : ''}`}>
         <div className={`wrap ${styles.grid}`}>
           <div className={styles.brand}>
             <Wordmark size="l" invert />

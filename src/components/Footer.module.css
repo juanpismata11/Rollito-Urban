@@ -60,5 +60,6 @@
   .mini a { display: inline-flex; align-items: center; min-height: 44px; }
   .mini { gap: 0 18px; }
   .iconLink { min-height: 44px; }
-  .body { padding-bottom: calc(var(--space-m) + 96px + env(safe-area-inset-bottom)); }
+  .body { padding-bottom: calc(var(--space-m) + env(safe-area-inset-bottom)); }
+  .body.withBar { padding-bottom: calc(var(--space-m) + 96px + env(safe-area-inset-bottom)); }
 }
