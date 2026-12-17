@@ -1,0 +1,16 @@
+.mark {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--f-brand);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  color: var(--rollito-red);
+}
+.invert { color: #fff; }
+.row { display: flex; align-items: flex-end; gap: 0.12em; }
+.kana { font-size: 0.62em; line-height: 1; transform: translateY(-0.06em); }
+.s { font-size: 1.05rem; }
+.m { font-size: 1.35rem; }
+.l { font-size: clamp(2.4rem, 8vw, 5rem); }

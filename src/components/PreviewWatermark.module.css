@@ -1,0 +1,30 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  overflow: hidden;
+  mix-blend-mode: difference;
+}
+.grid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 260vmax;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.row {
+  display: flex;
+  gap: 64px;
+  white-space: nowrap;
+}
+.row span {
+  font-family: var(--f-brand);
+  font-weight: 900;
+  font-size: clamp(44px, 6vw, 64px);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.14);
+}

@@ -1,0 +1,5 @@
+.box { display: grid; justify-items: center; text-align: center; gap: 18px; padding-top: 48px; }
+.box :global(svg) { background: var(--night); padding: 24px; border: 3px solid var(--ink); }
+.h1 { font-family: var(--f-display); text-transform: uppercase; font-size: var(--step-4); color: var(--rollito-red); line-height: 0.9; }
+.h1 span { color: var(--ink); }
+.box :global(.marker) { font-size: 1.4rem; transform: rotate(-3deg); }

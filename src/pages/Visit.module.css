@@ -1,0 +1,113 @@
+.intro { padding-top: clamp(28px, 5vw, 56px); padding-bottom: 32px; }
+.h1 {
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  font-size: var(--step-5);
+  line-height: 0.92;
+  color: var(--rollito-red);
+}
+.h1 span { color: var(--ink); }
+.lede { margin-top: 14px; font-size: var(--step-1); color: var(--ink-soft); }
+
+.grid { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 960px) { .grid { grid-template-columns: 1.4fr 1fr; gap: 48px; } }
+
+.switch { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.tabBtn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2.5px solid var(--ink);
+  background: var(--paper-white);
+  font-family: var(--f-brand);
+  font-weight: 800;
+  font-stretch: 110%;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tabOn { background: var(--sticker); box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1.5deg); }
+.map {
+  border: 3px solid var(--ink);
+  box-shadow: var(--hard-shadow);
+  background: var(--concrete);
+  aspect-ratio: 4 / 3;
+}
+.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.addr {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  align-items: start;
+}
+.addr svg { color: var(--red-ink); margin-top: 3px; }
+.addr :global(.btn) { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+.addrMain { font-weight: 800; font-size: var(--step-1); }
+.source { font-size: 0.8rem; color: var(--ink-soft); margin-top: 2px; }
+
+.side { display: grid; gap: 24px; }
+.card {
+  position: relative;
+  background: var(--paper-white);
+  border: 3px solid var(--ink);
+  box-shadow: var(--hard-shadow);
+  padding: 22px;
+}
+.cardDark { background: var(--night); color: #fff; box-shadow: 6px 6px 0 var(--neon); }
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+}
+.hours { margin: 0; display: grid; }
+.hours div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 2px dashed rgba(24,19,26,.2); }
+.hours dt { font-weight: 700; }
+.hours dd { margin: 0; text-align: right; }
+.today { background: var(--sticker); margin-inline: -10px; padding-inline: 10px !important; border-bottom-color: transparent !important; }
+.hoy { margin-left: 8px; font-family: var(--f-marker); font-weight: 400; color: var(--red-ink); }
+.miniCat { position: absolute; right: 14px; top: -30px; width: 74px; }
+.contacts { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.contacts a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 2px solid rgba(255,255,255,.35);
+  text-decoration: none;
+  font-weight: 800;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.contacts a:hover { border-color: var(--neon-soft); background: var(--night-2); }
+.contacts svg { color: var(--neon-soft); flex: none; }
+.contacts small { display: block; font-weight: 500; color: #cbbcc6; }
+.photo { position: relative; border: 3px solid var(--ink); box-shadow: var(--hard-shadow); }
+.photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.photoTag {
+  position: absolute;
+  left: -8px;
+  bottom: 14px;
+  background: var(--rollito-red);
+  color: #fff;
+  border: 2.5px solid var(--ink);
+  padding: 3px 12px;
+  font-family: var(--f-display);
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.tips { padding-top: var(--space-xl); }
+.tipsTitle { font-family: var(--f-display); text-transform: uppercase; font-size: var(--step-3); color: var(--rollito-red); }
+.tipsTitle span { color: var(--ink); }
+.tips ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; max-width: 760px; }
+.tips li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; font-size: var(--step-1); line-height: 1.4; }
+.tips li :global(.marker) { color: var(--red-ink); }
+
+@media (max-width: 1023px) {
+  .hours div { flex-wrap: wrap; }
+  .map { aspect-ratio: auto; height: 340px; }
+  .map iframe { height: 100%; min-height: 0; }
+}

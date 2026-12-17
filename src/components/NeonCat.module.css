@@ -1,0 +1,27 @@
+.cat {
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+  animation: flicker 1.4s steps(1) 1 both, breathe 6s ease-in-out 1.4s infinite;
+}
+.tube {
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 12px rgba(255, 63, 216, 0.75));
+}
+@keyframes flicker {
+  0% { opacity: 0.15; }
+  10% { opacity: 1; }
+  16% { opacity: 0.3; }
+  22% { opacity: 1; }
+  40% { opacity: 0.55; }
+  46% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes breathe {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
